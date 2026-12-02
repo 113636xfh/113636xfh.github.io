@@ -23,11 +23,5 @@ main:
   - title: "Blog"
     url: /categories/
     
-  - title: "CV"
-    url: /files/Fuhong Xiao_CV.pdf
-    
-  # - title: "CV"
-  #   url: /cv-json/
-    
   # - title: "Guide"
   #   url: /markdown/

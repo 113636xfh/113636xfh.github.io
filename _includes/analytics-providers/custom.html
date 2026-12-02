@@ -1,3 +1,11 @@
 <!-- start custom analytics snippet -->
-
+{% if site.analytics.provider == "custom" and site.analytics.umami.website_id and site.analytics.umami.website_id != "" %}
+  {% if site.analytics.umami.src and site.analytics.umami.src != "" %}
+    {% assign umami_src = site.analytics.umami.src %}
+  {% else %}
+    {% assign umami_src = "https://cloud.umami.is/script.js" %}
+  {% endif %}
+  <!-- Umami: privacy-friendly analytics. No cookies, no consent banner required. -->
+  <script async src="{{ umami_src }}" data-website-id="{{ site.analytics.umami.website_id }}"></script>
+{% endif %}
 <!-- end custom analytics snippet -->

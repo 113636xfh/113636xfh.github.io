@@ -21,3 +21,10 @@ package-lock.json
 
 # Ignore files created by MacOS
 .DS_Store
+
+# Personal CV / resume documents are kept outside this repository on purpose.
+# They must never be committed or published through the site.
+files/*_CV.pdf
+files/*CV*.pdf
+files/cv.pdf
+_local-private/
