@@ -16,8 +16,9 @@ header:
 ---
 
 > **TL;DR**: Instead of retraining monolithic models from scratch for every new skill, can we **surgically transplant a capability from one network into another with minimal training**—like composing modular organs? Using **multimodal audio** as our test case, we graft `1/6`–`1/3` of an audio Attention model (`Qwen2.5-Omni-3B`) onto completely frozen, audio-blind Gated DeltaNet text LLMs (`Qwen3.5-2B` and `Qwen3.8-27B`) using **one orthogonal/Stiefel matrix** ($y = s(x-\mu_x)Q+\mu_y$) and **`1,179` training examples**. With **zero host weight updates** and **0% text forgetting**, the grafted models **outperform the full 36-layer `Omni-3B` donor** on zero-overlap audio reasoning—reaching **`65.2%`** (`339/520` unseen `MMAU`) at `2B` and **`70.3%`** (`137/195` unseen `MMAU` CORE, **`+10.3%`** over `Omni-3B`) at `27B`, while beating `Omni-3B` on 47-task `MMSU` (`60.1%` vs `59.6%`) using just `7` donor layers.
->
-> **Code & Pretrained Bridge Weights**: [`github.com/113636xfh/platonic-grafting`](https://github.com/113636xfh/platonic-grafting) | [Release `v0.1.0` Checkpoints](https://github.com/113636xfh/platonic-grafting/releases/tag/v0.1.0)
+
+- **Code Repository**: [`github.com/113636xfh/platonic-grafting`](https://github.com/113636xfh/platonic-grafting)
+- **Pretrained Bridge Weights**: [`Release v0.1.0 (Qwen3.5-2B & Qwen3.8-27B)`](https://github.com/113636xfh/platonic-grafting/releases/tag/v0.1.0)
 
 ---
 
