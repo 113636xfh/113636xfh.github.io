@@ -9,6 +9,7 @@ tags:
   - numerical-methods
   - algorithms
 toc_sticky: true
+published: false
 ---
 
 Study notes on optimization problems and algorithms.

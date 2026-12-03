@@ -8,6 +8,7 @@ tags:
   - debug
   - algorithms
 toc_sticky: true
+published: false
 ---
 
 This is a personal summary of coding and debugging tips. I will update it when I find new ones.

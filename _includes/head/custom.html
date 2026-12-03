@@ -13,5 +13,18 @@
 <link rel="manifest" href="{{ base_path }}/images/manifest.json"/>
 <link rel="icon" href="/images/favicon.ico"/>
 <meta name="theme-color" content="#ffffff"/>
+<style>
+  @media (min-width: 57.8125em) {
+    #main:not(:has(> .sidebar)) > .page,
+    #main:not(:has(> .sidebar)) > .archive {
+      width: 100%;
+      float: none;
+      margin-left: 0;
+      margin-right: 0;
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+</style>
 
 <!-- end custom head snippets -->

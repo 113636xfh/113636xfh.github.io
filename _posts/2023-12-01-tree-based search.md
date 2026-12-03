@@ -8,6 +8,7 @@ tags:
   - math
   - algorithms
 toc_sticky: true
+published: false
 ---
 
 Tree-based search algorithms are a family of algorithms that use a tree data structure to systematically explore the state space of a problem to find a solution.

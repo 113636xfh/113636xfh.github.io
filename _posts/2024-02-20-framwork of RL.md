@@ -1,5 +1,5 @@
 ---
-title: "[Study Notes] Framwork of RL"
+title: "[Study Notes] Framework of RL"
 date: 2024-02-22
 categories:
   - Study Notes
@@ -11,23 +11,23 @@ toc_sticky: true
 ---
 
 
-The key ider behind the Reinforcement Learning is that an agent will learn a policy $$a = \pi(s)$$ from the enviroment by interacting with it (throght trial and error) and recieve rewards (positive and negative) as a feedback for improve actions.
+The key idea behind reinforcement learning is that an agent learns a policy $$a = \pi(s)$$ from the environment by interacting with it (through trial and error) and receiving rewards (positive and negative) as feedback for improving its actions.
 
-formal definition:
+**Formal definition:**
 
-Reinforcement learning is a framework for solving control tasks (also called decision problems) by building agents that learn from the environment by interacting with it through trial and error and receiving rewards (positive or negative) as unique feedback.
+Reinforcement learning is a framework for solving control tasks (also called decision problems) by building agents that learn from the environment by interacting with it through trial and error and receiving rewards (positive or negative) as the only feedback.
 
 # Terminology
 
-## Observations /States Space
-The Observations /States Space is the all possible Observation/states in the enviroment.
+## Observation / State Space
+The observation (state) space is the set of all possible observations in the environment.
 ## Action Space
-The Action Space is the all possible actions in the enviroment.
+The action space is the set of all possible actions in the environment.
 
 ## Reward and Discounting
-The reward is fundamental in RL because it' s the only feedback for the agent. Thanks to that, we can learn if a action is good or bad.
+The reward is fundamental in RL because it is the only feedback available to the agent. Thanks to it, we can tell whether an action is good or bad.
 
-The in somewhat scenario, agent may face that how to decide between 2 choices that get a reeard right now and get another reward after a long time which may bigger. How we tradeoff 2 choice? It introduces the discounting. Discounting is a number in $$[0, 1]$$ that respresent how much a reward in the future should be discounted to compare the reward currently.
+In some scenarios an agent must choose between a reward received right now and a larger reward received much later. How should the two be traded off? This introduces discounting: a number in $$[0, 1]$$ that represents how much a future reward should be discounted when compared with a reward received now.
 
 
 
@@ -45,7 +45,7 @@ The Markov property states that the conditional probability of a state at time $
 $$\displaystyle P(X_{n+1}=x_{n+1}\mid X_{n}=x_{n},\dots ,X_{1}=x_{1})=P(X_{n+1}=x_{n+1}\mid X_{n}=x_{n}){\text{ for all }}n\in \mathbb {N}  
 $$
 
-## V and Q value
+## V and Q Values
 
 State value function (V function):
 
@@ -72,9 +72,9 @@ Expanding the expectation, we can obtain:
 
 $$q_{\pi}(s, a) = \sum\limits_{\begin{array}ss'\in \mathcal{S}\\ r\in \mathcal{R}\end{array}}p(s', r|s, a)[r+\gamma v_{\pi}(s')]$$
 
-Substituting the relation expression of $$v$$ and $$q$$ into the expression above, we can get the Bellman equation for $$v$$.
+Substituting the relation between $$v$$ and $$q$$ into the expression above gives the Bellman equation for $$v$$.
 
-## Notations
+## Notation
 ![RL Notations](/images/image-1.png)
 
 # Assumption
@@ -85,14 +85,14 @@ Some major assumptions are needed, as indicated in the figure below.
 # Method
 
 ## Categories
-### Policy-base Vs Value-base
+### Policy-based vs. Value-based
 
-In Policy-base method we learn a policy function directly that maximizes the expectation of cumulative rewards.
-In Value-base method we learn a value function that maps a state to the expected value of being at this state. The value of this state is expected cumulative discounted reward the agent can get if starts in this state, and then according to our policy.
+In policy-based methods we directly learn a policy function that maximizes the expected cumulative reward.
+In value-based methods we learn a value function that maps a state to the expected value of being in that state, that is, the expected cumulative discounted reward the agent can obtain starting from it and then following our policy.
 
 ### Monte Carlo vs Temporal Difference Learning
-Monte Carlo and Temporal Difference learning are 2 different strategies on how to train our value function or our policy function.
-On one hand, Monte Carlo uses **an entire episode of experience before learning.** On the other hand, Temporal Difference uses **only a step** $$(S_{t},A_t,R_{t+1},S_{t+1})$$ **to learn.**
+Monte Carlo (MC) and Temporal Difference (TD) learning are two different strategies for training a value or policy function.
+Monte Carlo waits for **an entire episode of experience before learning**, whereas Temporal Difference learns from **only a single step** $$(S_{t},A_t,R_{t+1},S_{t+1})$$.
 
 The TD error is written compactly as:
 $$
@@ -109,7 +109,7 @@ On-policy methods learn the value of the same policy that generates experience, 
 **On-policy ($$\mu \equiv \pi$$)**
 - Data generation and learning are synchronized; each update uses the latest policy.
 - Transitions must include $$(s, a, r, s', a')$$ because the next action $$a'$$ also follows the current policy.
-- Old data become stale after a policy update, so reuse is limited.
+- Old data becomes stale after a policy update, so reuse is limited.
 
 **Off-policy ($$\mu \neq \pi$$)**
 - Behavior and target policies differ; data can come from older policies or other agents.
@@ -117,12 +117,12 @@ On-policy methods learn the value of the same policy that generates experience, 
 - Enables replay buffers and broad data reuse but requires corrections (e.g., importance sampling) to control bias.
 
 
-Examples and buckets:
+Examples:
 - Q-learning — value-based, off-policy TD control.
 - SARSA — value-based, on-policy TD control.
 
 
-## classical RL method
+## Classical RL Methods
 
 ### Value Iteration vs. Policy Iteration
 
@@ -186,7 +186,7 @@ In essence, Value Iteration is a **simplified Policy Iteration**—it merges "on
 | **Output**              | Optimal $$\pi^*$$ plus $$V^*$$              | Optimal $$V^*$$ plus $$\pi^*$$ derived from it |
 
 
-## Modern Method
+## Modern Methods
 Core idea: use neural networks for function approximation.
 
 ### Q-learning and Deep Q-learning
@@ -197,23 +197,23 @@ Core idea: use neural networks for function approximation.
 
 Policy Gradient methods directly optimize the policy by computing gradients of expected reward with respect to policy parameters. Unlike value-based methods, they can handle continuous action spaces and stochastic policies naturally.
 
-### Actor Critic (A2C)
+### Actor-Critic (A2C)
 Combines value-based and policy-based methods.
 - _An Actor_ that controls **how our agent behaves** (Policy-Based method)
 - _A Critic_ that measures **how good the taken action is** (Value-Based method)
 
 
 
-# Prediction Vs Control
+# Prediction vs. Control
 
 A prediction task in RL is where the policy is supplied, and the goal is to measure how well it performs. That is, to predict the expected total reward from any given state assuming the function $$\pi(a \mid s)$$ is fixed.
 
-A control task in RL is where the policy is not fixed, and the goal is to find the optimal policy. That is, to find the policy $$\pi(a \mid s)$$ that maximises the expected total reward from any given state.
+A control task in RL is where the policy is not fixed, and the goal is to find the optimal policy. That is, to find the policy $$\pi(a \mid s)$$ that maximizes the expected total reward from any given state.
 
 
 
-# Source
-[A CSDN blog about RL fundament](https://blog.csdn.net/weixin_46185085/article/details/107598554)
+# Sources
+[A CSDN blog on the fundamentals of RL](https://blog.csdn.net/weixin_46185085/article/details/107598554)
 
-[Youtube video tutorial about RL fundament](https://www.youtube.com/watch?v=_j6pvGEchWU&list=PLzvYlJMoZ02Dxtwe-MmH4nOB5jYlMGBjr&index=2)
+[YouTube video tutorial on the fundamentals of RL](https://www.youtube.com/watch?v=_j6pvGEchWU&list=PLzvYlJMoZ02Dxtwe-MmH4nOB5jYlMGBjr&index=2)
 

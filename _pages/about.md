@@ -7,30 +7,22 @@ redirect_from:
   - /about.html
 ---
 
-I am a Master’s student at **Harbin Institute of Technology** (HIT).  My research interests lie in reinforcement learning, planning, and decision-making for autonomous systems.
+I received my Master’s degree from **Harbin Institute of Technology** (HIT) in 2026.  My research interests lie in low-resource fine-tuning and knowledge transfer of large language models, interpretability, and reinforcement learning with planning and multi-agent decision-making.
 
 ### Research Interests
 
-- **Multi-Agent Systems**
-  - Planar pursuit–evasion game
-- **Planning and Decision-Making**
-  - Hybrid methods combining classical planning and learning  
-  - Interpretable decision-making architectures  
-- **Reinforcement Learning with Priors**
-  - Imitation learning
-  - Residual RL with heuristic or model-based priors  
-  - Expert-guided Reinforcement Learning
-
-
-### Current Research Focus
-My current work focuses on bridging classical planning and heuristic methods with modern reinforcement learning, with the goal of improving:
-
-- **Sample efficiency**
+- **Low-Resource Fine-Tuning and Knowledge Transfer of Large Language Models**
+  - Methods that make fine-tuning and knowledge transfer feasible with limited compute, and the training frameworks and environments built for that regime.
 - **Interpretability**
+  - Interpretable decision-making architectures  
+  - Hybrid methods combining classical planning and learning  
+- **Reinforcement Learning, Planning, and Multi-Agent Decision-Making**
+  - Planar pursuit–evasion game
+  - Learning with priors: imitation learning, residual RL with heuristic or model-based priors, expert-guided RL
 
 ### Previous Work
 
-Previously, I worked on topics related to orbital mechanics and space technology, including **satellite maneuver planning** and **satellite performance assessment**.
+Earlier I worked on bridging **classical planning and heuristic methods with reinforcement learning**, aiming at sample efficiency and interpretability, and on topics related to **orbital mechanics and space technology**, including **satellite maneuver planning** and **satellite performance assessment**.
 
 ---
 

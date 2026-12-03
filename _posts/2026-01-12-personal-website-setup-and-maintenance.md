@@ -10,6 +10,7 @@ tags:
   - personal-website
 toc: true
 toc_sticky: true
+published: false
 ---
 
 This post documents the **technical architecture, design decisions, and maintenance workflow** of my personal academic website, summarized by GPT-5 with manual refinements.
