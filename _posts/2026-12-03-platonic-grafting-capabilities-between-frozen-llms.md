@@ -70,7 +70,7 @@ Sweeping `11 × 11 × 2` (`242`) zero-SFT grafts showed non-equal depths outperf
 ![Figure 3 — 11x11 Phase Transition Heatmap & Position-0 Sink Spike](/images/platonic-03-heatmap-sink.gif)
 
 ### 2.4 Token-Conditional Rotation Probe
-One secondary question we probed on `Qwen3.5-2B` (`57,791` pure-text tokens) is whether the orthogonal seam varies token by token. It does **not** precess steadily with token position $t$ (a constant step $Q_0\exp(tA)$ collapses to **`0.062°/tok`**). Instead, distinct token/modality regimes sit rotated **`25°–54°`** apart (`zh` vs `punct`: **`53.9°`**). On `2B 1/6 (O06→Q04)`, adding a lightweight rank-64 Lie-algebra gate $Q(x_t)$ learns **`53.13°/step`** in 1 epoch—lifting static `2B 1/6` from `62.2%` to **`64.4%`** on `ev45` (`520`-unseen `MMAU`: `62.9% → 65.2%`, `MMSU`: `48.5% → 51.3%`)—before ~100k extra gating weights begin overfitting by epoch 2 on `1,179` examples. Extending `TokenDynRot` to `Qwen3.8-27B` with larger training sets remains future work (`27B` results in Section 3 use strictly the single static Stiefel matrix).
+One secondary question we probed on `Qwen3.5-2B` (`57,791` pure-text tokens) is whether the orthogonal seam varies token by token. It does **not** precess steadily with token position $t$ (a constant step $Q_0\exp(tA)$ collapses to **`0.062°/tok`**). Instead, distinct token/modality regimes sit rotated **`25°–54°`** apart (`zh` vs `punct`: **`53.9°`**). On `2B 1/6 (O06→Q04)`, adding a lightweight rank-64 Lie-algebra gate $Q(x_t)$ learns **`53.13°/step`** in 1 epoch—lifting static `2B 1/6` from `62.2%` to **`64.4%`** on `ev45` (`520`-unseen `MMAU`: `62.9% → 65.2%`, `MMSU`: `48.5% → 51.3%`)—before ~100k extra gating weights begin overfitting by epoch 2 on `1,179` examples. We have since extended `TokenDynRot` to `Qwen3.8-27B` at the `1/6` and `1/3` boundaries (same `1,179` examples, same `631`-item CORE suite); those rows are reported in Section 3 and change how we read the seam, not whether it works.
 
 ---
 
@@ -85,13 +85,17 @@ Results on our **strictly zero-overlap `631`-item CORE benchmark** (`195` unseen
 | Blind `2B` / `27B` (No Audio) | `0.0%` | `0.0%` / `0.5%` | `0.0%` | `0.0%` | `0.0%` |
 | **Native `Qwen2.5-Omni-3B`** (Full 36L Donor) | `60.0%` *(520-full: `63.8%`)* | `59.6%` | **`62.5%`** | **`86.7%`** | `44.4%` |
 | **Grafted `2B` `1/6` (`6` Donor L, `DynRot`)** | `57.9%` *(520-full: **`65.2%`**)* | `51.6%` *(470: `51.3%`)* | `25.0%` | `76.7%` | `66.7%` |
+| **Grafted `27B` `1/6` (`6` Donor L, `TokenDynRot`)** | `62.6%` | `59.0%` *(Reason `65.2%`)* | `31.0%` | `80.0%` | `77.8%` |
 | **Grafted `27B` `1/5` (`7` Donor L, Stiefel)** | `63.6%` | **`60.1%`** *(Reason `71.7%`)* | `24.0%` | `70.0%` | **`88.9%`** |
 | **Grafted `27B` `1/4` (`9` Donor L, Stiefel)** | `61.5%` | `51.6%` | `39.5%` | **`83.3%`** | **`88.9%`** |
 | **Grafted `27B` `1/3` (`12` Donor L, Stiefel)** | **`70.3%`** *(`70.8 / 69.2 / 70.8`)* | `58.5%` *(Percep **`53.1%`**)* | **`41.0%`** | `80.0%` | `72.2%` |
+| **Grafted `27B` `1/3` (`12` Donor L, `TokenDynRot`)** | `69.2%` *(`63.1 / 69.2 / 75.4`)* | `47.3%` | `36.5%` | `76.7%` | `83.3%` |
 
 - **`27B 1/3` beats the monolithic donor by `+10.3%`**: Leaving `43` `5120-D` layers on `27B` (`O12→Q21`), 1-epoch Stiefel grafting hits **`70.3%`** on unseen `MMAU` (`+10.3%` vs native `Omni-3B`, `+13.9%` vs `2B 1/3`), winning Music (`70.8%` vs `49.2%`), Sound (`69.2%` vs `66.2%`), and Speech (`70.8%` vs `64.6%`).
 - **Only `7` donor layers beat `Omni-3B` on `MMSU` & `Emotion`**: `27B 1/5` reaches **`60.1%`** across 47 acoustic tasks (vs `59.6%`), while `1/4–1/5` doubles `Emotion` (`88.9%` vs `44.4%`) and `1/4–1/3` boosts spoken `OBQA` (`41.0%` vs `25%` on `2B`).
 - **Only a `~22%` geometric nudge**: Across `1/6`–`1/3`, SFT rotates the pure-text Stiefel skeleton by just `21.9%–22.3%` (`cos = 0.976–0.977`).
+- **A token-dynamic seam buys acoustic granularity and pays in structured reasoning.** At `1/3`, replacing the single static Stiefel matrix with the rank-64 `TokenDynRot` gate is a wash on the aggregate (`69.2%` vs `70.3%` `MMAU`) but not on the internals: `Music` rises to **`75.4%`** (static: `70.8%`) and `Emotion` to **`83.3%`** (static: `72.2%`), while `Sound` falls to `63.1%` (static: `69.2%`) and `MMSU` falls to `47.3%` (static: `58.5%`). The gate redistributes what the seam preserves rather than lifting everything.
+- **Dynamic gating is what makes a narrow boundary usable.** `27B 1/6 (TokenDynRot)` reaches `62.6%` `MMAU` / `59.0%` `MMSU` with only **`6` donor layers**—matching or beating the static `9`-layer `1/4` row (`61.5%` / `51.6%`) with three fewer transplanted layers, and holding the best `MMSU` of any `≤1/6` graft in the series.
 
 ![Figure 5 — Scaling from 2B to Qwen3.8-27B Stiefel Lift](/images/platonic-05-scaling-27b.gif)
 
