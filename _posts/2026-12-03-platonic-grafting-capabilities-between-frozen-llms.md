@@ -87,6 +87,7 @@ Results on our **strictly zero-overlap `631`-item CORE benchmark** (`195` unseen
 | **Grafted `2B` `1/6` (`6` Donor L, `DynRot`)** | `57.9%` *(520-full: **`65.2%`**)* | `51.6%` *(470: `51.3%`)* | `25.0%` | `76.7%` | `66.7%` |
 | **Grafted `27B` `1/6` (`6` Donor L, `TokenDynRot`)** | `62.6%` | `59.0%` *(Reason `65.2%`)* | `31.0%` | `80.0%` | `77.8%` |
 | **Grafted `27B` `1/5` (`7` Donor L, Stiefel)** | `63.6%` | **`60.1%`** *(Reason `71.7%`)* | `24.0%` | `70.0%` | **`88.9%`** |
+| **Grafted `27B` `1/5` (`7` Donor L, `TokenDynRot`)** | `60.0%` *(Music `63.1%`)* | `45.7%` | `32.0%` | `66.7%` | `83.3%` |
 | **Grafted `27B` `1/4` (`9` Donor L, Stiefel)** | `61.5%` | `51.6%` | `39.5%` | **`83.3%`** | **`88.9%`** |
 | **Grafted `27B` `1/3` (`12` Donor L, Stiefel)** | **`70.3%`** *(`70.8 / 69.2 / 70.8`)* | `58.5%` *(Percep **`53.1%`**)* | **`41.0%`** | `80.0%` | `72.2%` |
 | **Grafted `27B` `1/3` (`12` Donor L, `TokenDynRot`)** | `69.2%` *(`63.1 / 69.2 / 75.4`)* | `47.3%` | `36.5%` | `76.7%` | `83.3%` |
@@ -95,6 +96,7 @@ Results on our **strictly zero-overlap `631`-item CORE benchmark** (`195` unseen
 - **Only `7` donor layers beat `Omni-3B` on `MMSU` & `Emotion`**: `27B 1/5` reaches **`60.1%`** across 47 acoustic tasks (vs `59.6%`), while `1/4–1/5` doubles `Emotion` (`88.9%` vs `44.4%`) and `1/4–1/3` boosts spoken `OBQA` (`41.0%` vs `25%` on `2B`).
 - **Only a `~22%` geometric nudge**: Across `1/6`–`1/3`, SFT rotates the pure-text Stiefel skeleton by just `21.9%–22.3%` (`cos = 0.976–0.977`).
 - **A token-dynamic seam buys acoustic granularity and pays in structured reasoning.** At `1/3`, replacing the single static Stiefel matrix with the rank-64 `TokenDynRot` gate is a wash on the aggregate (`69.2%` vs `70.3%` `MMAU`) but not on the internals: `Music` rises to **`75.4%`** (static: `70.8%`) and `Emotion` to **`83.3%`** (static: `72.2%`), while `Sound` falls to `63.1%` (static: `69.2%`) and `MMSU` falls to `47.3%` (static: `58.5%`). The gate redistributes what the seam preserves rather than lifting everything.
+- **The dynamic gate only pays for itself at the widest boundary.** At `1/5` it *loses* on both headline numbers (`60.0%` vs `63.6%` `MMAU`; `45.7%` vs `60.1%` `MMSU`), matching the `2B` observation that ~100k extra gate parameters start overfitting `1,179` examples. Across our three measured depths the dynamic variant is worth it only at `1/3`, and only if acoustic-attribute detail is what you care about.
 - **Dynamic gating is what makes a narrow boundary usable.** `27B 1/6 (TokenDynRot)` reaches `62.6%` `MMAU` / `59.0%` `MMSU` with only **`6` donor layers**—matching or beating the static `9`-layer `1/4` row (`61.5%` / `51.6%`) with three fewer transplanted layers, and holding the best `MMSU` of any `≤1/6` graft in the series.
 
 ![Figure 5 — Scaling from 2B to Qwen3.8-27B Stiefel Lift](/images/platonic-05-scaling-27b.gif)
