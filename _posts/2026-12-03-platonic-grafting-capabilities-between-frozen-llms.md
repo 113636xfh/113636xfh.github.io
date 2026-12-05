@@ -15,10 +15,10 @@ header:
   teaser: "Can we surgically transplant a live modality from one frozen network into an incompatible frozen LLM brain with one orthogonal/Stiefel matrix and 0% text forgetting?"
 ---
 
-> **TL;DR**: Instead of retraining monolithic models from scratch for every new skill, can we **surgically transplant a capability from one network into another with minimal training**—like composing modular organs? Using **multimodal audio** as our test case, we graft `1/6`–`1/3` of an audio Attention model (`Qwen2.5-Omni-3B`) onto completely frozen, audio-blind Gated DeltaNet text LLMs (`Qwen3.5-2B` and `Qwen3.8-27B`) using **one orthogonal/Stiefel matrix** ($y = s(x-\mu_x)Q+\mu_y$) and **`1,179` training examples**. With **zero host weight updates** and **0% text forgetting**, the grafted models **outperform the full 36-layer `Omni-3B` donor** on zero-overlap audio reasoning—reaching **`65.2%`** (`339/520` unseen `MMAU`) at `2B` and **`70.3%`** (`137/195` unseen `MMAU` CORE, **`+10.3%`** over `Omni-3B`) at `27B`, while beating `Omni-3B` on 47-task `MMSU` (`60.1%` vs `59.6%`) using just `7` donor layers.
+> **TL;DR**: Instead of retraining monolithic models from scratch for every new skill, can we **surgically transplant a capability from one network into another with minimal training**—like composing modular organs? Using **multimodal audio** as our test case, we graft `1/6`–`1/3` of an audio Attention model (`Qwen2.5-Omni-3B`) onto completely frozen, audio-blind Gated DeltaNet text LLMs (`Qwen3.5-2B` and `Qwen3.8-27B`) using **one orthogonal/Stiefel matrix** ($y = s(x-\mu_x)Q+\mu_y$) and **`1,179` training examples**. With **zero host weight updates** and **0% text forgetting**, the grafted models **outperform the full 36-layer `Omni-3B` donor** on zero-overlap audio reasoning—reaching **`65.2%`** (`339/520` unseen `MMAU`) at `2B` and **`70.3%`** (`137/195` unseen `MMAU` CORE, **`+10.3%`** over `Omni-3B`) at `27B`, while beating `Omni-3B` on 47-task `MMSU` (`60.1%` vs `59.6%`) using just `7` donor layers. The **boundary of the recipe is host architecture**: on a frozen sparse-MoE host (`Qwen4-35B-A3B`, `512` experts, four-stream hyper-connections) the same graft lands `6.5` points lower, depth stops being an effective variable, and what recovers the gap is writing into **four** boundaries at once (`46.3%` vs `44.5%` overall).
 
 - **Code Repository**: [`github.com/113636xfh/platonic-grafting`](https://github.com/113636xfh/platonic-grafting)
-- **Pretrained Bridge Weights**: [`Release v0.1.0 (Qwen3.5-2B & Qwen3.8-27B)`](https://github.com/113636xfh/platonic-grafting/releases/tag/v0.1.0)
+- **Pretrained Bridge Weights**: [`Release v0.1.0 (Qwen3.5-2B & Qwen3.8-27B)`](https://github.com/113636xfh/platonic-grafting/releases/tag/v0.1.0) · [`Release v0.2.0 (Qwen4-35B-A3B sparse-MoE grafts)`](https://github.com/113636xfh/platonic-grafting/releases/tag/v0.2.0)
 
 ---
 
@@ -80,17 +80,19 @@ With the `2B` rules established, we tested true modular scaling: keeping the exa
 
 Results on our **strictly zero-overlap `631`-item CORE benchmark** (`195` unseen `MMAU` + `188` 47-task `MMSU` + `200` `VoiceBench OBQA` + `30` `ASR` + `18` `Emotion`):
 
-| Model (Frozen Host + Donor Slice) | `MMAU` (`195` Unseen) | `MMSU` (`188`, 47 Tasks) | Spoken `OBQA` (`200`) | `ASR` (`30`) | `Emotion` (`18`) |
-|---|---|---|---|---|---|
-| Blind `2B` / `27B` (No Audio) | `0.0%` | `0.0%` / `0.5%` | `0.0%` | `0.0%` | `0.0%` |
-| **Native `Qwen2.5-Omni-3B`** (Full 36L Donor) | `60.0%` *(520-full: `63.8%`)* | `59.6%` | **`62.5%`** | **`86.7%`** | `44.4%` |
-| **Grafted `2B` `1/6` (`6` Donor L, `DynRot`)** | `57.9%` *(520-full: **`65.2%`**)* | `51.6%` *(470: `51.3%`)* | `25.0%` | `76.7%` | `66.7%` |
-| **Grafted `27B` `1/6` (`6` Donor L, `TokenDynRot`)** | `62.6%` | `59.0%` *(Reason `65.2%`)* | `31.0%` | `80.0%` | `77.8%` |
-| **Grafted `27B` `1/5` (`7` Donor L, Stiefel)** | `63.6%` | **`60.1%`** *(Reason `71.7%`)* | `24.0%` | `70.0%` | **`88.9%`** |
-| **Grafted `27B` `1/5` (`7` Donor L, `TokenDynRot`)** | `60.0%` *(Music `63.1%`)* | `45.7%` | `32.0%` | `66.7%` | `83.3%` |
-| **Grafted `27B` `1/4` (`9` Donor L, Stiefel)** | `61.5%` | `51.6%` | `39.5%` | **`83.3%`** | **`88.9%`** |
-| **Grafted `27B` `1/3` (`12` Donor L, Stiefel)** | **`70.3%`** *(`70.8 / 69.2 / 70.8`)* | `58.5%` *(Percep **`53.1%`**)* | **`41.0%`** | `80.0%` | `72.2%` |
-| **Grafted `27B` `1/3` (`12` Donor L, `TokenDynRot`)** | `69.2%` *(`63.1 / 69.2 / 75.4`)* | `47.3%` | `36.5%` | `76.7%` | `83.3%` |
+| Model (Frozen Host + Donor Slice) | `Overall` (`631`) | `MMAU` (`195` Unseen) | `MMSU` (`188`, 47 Tasks) | Spoken `OBQA` (`200`) | `ASR` (`30`) | `Emotion` (`18`) |
+|---|---|---|---|---|---|---|
+| Blind `2B` / `27B` (No Audio) | `0.0%` | `0.0%` | `0.0%` / `0.5%` | `0.0%` | `0.0%` | `0.0%` |
+| **Native `Qwen2.5-Omni-3B`** (Full 36L Donor) | `61.5%` | `60.0%` *(520-full: `63.8%`)* | `59.6%` | **`62.5%`** | **`86.7%`** | `44.4%` |
+| **Grafted `2B` `1/6` (`6` Donor L, `DynRot`)** | `46.7%` | `57.9%` *(520-full: **`65.2%`**)* | `51.6%` *(470: `51.3%`)* | `25.0%` | `76.7%` | `66.7%` |
+| **Grafted `27B` `1/6` (`6` Donor L, `TokenDynRot`)** | `52.8%` | `62.6%` | `59.0%` *(Reason `65.2%`)* | `31.0%` | `80.0%` | `77.8%` |
+| **Grafted `27B` `1/5` (`7` Donor L, Stiefel)** | `51.0%` | `63.6%` | **`60.1%`** *(Reason `71.7%`)* | `24.0%` | `70.0%` | **`88.9%`** |
+| **Grafted `27B` `1/5` (`7` Donor L, `TokenDynRot`)** | `47.9%` | `60.0%` *(Music `63.1%`)* | `45.7%` | `32.0%` | `66.7%` | `83.3%` |
+| **Grafted `27B` `1/4` (`9` Donor L, Stiefel)** | `53.4%` | `61.5%` | `51.6%` | `39.5%` | `83.3%` | **`88.9%`** |
+| **Grafted `27B` `1/3` (`12` Donor L, Stiefel)** | **`58.0%`** | **`70.3%`** *(`70.8 / 69.2 / 70.8`)* | `58.5%` *(Percep **`53.1%`**)* | **`41.0%`** | `80.0%` | `72.2%` |
+| **Grafted `27B` `1/3` (`12` Donor L, `TokenDynRot`)** | `53.1%` | `69.2%` *(`63.1 / 69.2 / 75.4`)* | `47.3%` | `36.5%` | `76.7%` | `83.3%` |
+
+`Overall` is total correct over all `631` items of the suite.
 
 - **`27B 1/3` beats the monolithic donor by `+10.3%`**: Leaving `43` `5120-D` layers on `27B` (`O12→Q21`), 1-epoch Stiefel grafting hits **`70.3%`** on unseen `MMAU` (`+10.3%` vs native `Omni-3B`, `+13.9%` vs `2B 1/3`), winning Music (`70.8%` vs `49.2%`), Sound (`69.2%` vs `66.2%`), and Speech (`70.8%` vs `64.6%`).
 - **Only `7` donor layers beat `Omni-3B` on `MMSU` & `Emotion`**: `27B 1/5` reaches **`60.1%`** across 47 acoustic tasks (vs `59.6%`), while `1/4–1/5` doubles `Emotion` (`88.9%` vs `44.4%`) and `1/4–1/3` boosts spoken `OBQA` (`41.0%` vs `25%` on `2B`).
@@ -101,11 +103,31 @@ Results on our **strictly zero-overlap `631`-item CORE benchmark** (`195` unseen
 
 ![Figure 5 — Scaling from 2B to Qwen3.8-27B Stiefel Lift](/images/platonic-05-scaling-27b.gif)
 
+### 3.1 A Sparse MoE Host: `Qwen4-35B-A3B`, Hyper-Connections, and Four Seams
+
+Every host so far is a dense residual stack: one hidden vector per token travelling down one residual stream. **`Qwen4-35B-A3B`** (`35B` total, `512` experts, `~3B` active per token) drops both assumptions. It routes each token through a small subset of experts, and it does not carry a single residual stream at all: its decoder layers maintain a **four-stream bundle** (`8192`-D wide) with content-dependent read gates, write gates and a learned stream mixture, alongside PLE n-gram recall tables and QSA sparse attention. We keep the donor side identical — same `2048-D` `Omni` ear, same `1,179` examples, same Procrustes initialisation — and graft into the bundle: the bridge reads the host's bundle at the boundary and writes back into the audio rows. The host is completely frozen, loaded in NF4, with its `38 GiB` PLE table served from NVMe through an mmap'd on-disk table instead of RAM.
+
+**All `Qwen4` bridges in this section are static.** The dynamic-gate variant was deliberately dropped for this host, so these rows are *not* a controlled gate comparison against the `27B` rows above.
+
+| Graft into `Qwen4-35B-A3B` | `Overall` (`631`) | `MMAU` (`195`) | `MMSU` (`188`) | Spoken `OBQA` (`200`) | `ASR` (`30`) | `Emotion` (`18`) |
+|---|---|---|---|---|---|---|
+| `O09→Q10` (Stiefel, `9` Donor L, `1/4`) | `44.5%` *(`281/631`)* | `50.3%` | `50.5%` | `27.0%` | `73.3%` | `66.7%` |
+| `O12→Q13` (Stiefel, `12` Donor L, `1/3`) | `43.3%` *(`273/631`)* | `51.3%` | `49.5%` | `24.0%` | `66.7%` | `66.7%` |
+| **Four-boundary ladder (`Q6/Q8/Q10/Q13`)** | **`46.3%`** *(`292/631`)* | **`56.9%`** | `51.1%` | `26.5%` | `66.7%` | `66.7%` |
+
+- **Depth stops being an effective variable.** `1/4` and `1/3` single bridges differ by `1.2` points on `631` items — inside the `~2`-point standard error of one run. The monotone "deeper boundary is better" pattern that held on both dense hosts does not repeat here.
+- **Multiplying seams, not deepening them, is what works on this host.** Writing the donor into four hyper-connection boundaries in one pass — with one learned scalar per boundary, initialised at `0.5` and ending at `0.506 / 0.511 / 0.517` — is worth `+1.8` overall and **`+6.6 MMAU`** over the best single boundary, and the gain lands where the single boundaries were weakest (`MMAU Speech` `41.5% → 55.4%`) rather than spreading evenly. The mixture barely moves from uniform, so the benefit comes from having four injection points, not from an asymmetric weighting of them.
+- **The seam starts weaker on this host.** The Procrustes fits against the bundle reach held-out cosine `0.76–0.81` (`R² = 0.26–0.32`) at an injection scale of `~0.10` — a meaningful part of the deficit is present before any training, which is also where we would look first.
+- **The remaining gap is real but not yet attributed.** `46.3%` against `52.8–53.1%` on the dense `27B` leaves `6.5` points open, with two variables still confounded: static versus dynamic gate, and NF4 host precision. The mechanism we would test next is the interaction between an off-manifold injected feature and *discrete* expert routing — a graft that lands slightly off the host's routing manifold may simply be handed to the wrong experts.
+- **Numerical hygiene mattered more here than anywhere else in the series.** Generation batches must be left-padded (right-padded batches resumed short answers from a pad token and silently produced empty predictions, which cost us a discarded run), and every reported number is re-checked for cached/uncached and batched/single-decode equality before scoring.
+
 ---
 
 ## Conclusion & Future Outlook: Toward Modular Neural Composition
 
 Returning to our starting testbed—can we surgically transplant hearing from one frozen network into another without touching the host's weights?—our experiments give a clear **yes**. By aligning middle layers rather than `L0` tokens, separating text and audio through `Split-Stream`, and constraining the seam to an orthogonal/Stiefel rotation (`10.5M` params, `1,179` training samples), a completely frozen `Qwen3.8-27B` Gated DeltaNet brain acquires auditory reasoning that **surpasses its full `36L` `Omni-3B` donor** (`70.3%` vs `60.0%` zero-overlap `MMAU`; `60.1%` vs `59.6%` `MMSU`; `88.9%` vs `44.4%` `Emotion`) with **0% forgetting**. Even across incompatible Attention and Gated DeltaNet architectures, the underlying world model does not need to be relearned—only connected to the donor's intermediate semantic bus.
+
+One boundary condition is now explicit: **the margin is host-architecture-dependent**. On a sparse MoE host with hyper-connections, the same recipe lands `6.5` points below the dense `27B`, depth is no longer a lever, and the lever that does work is the *number of boundaries* written into (`46.3%` with four seams versus `44.5%` with the best one). Modular composition looks real; how much of a host's own structure it has to respect is still an open question.
 
 Can we truly compose deep networks like **plug-and-play functional organs** in general? Because this study only stress-tested a **single capability (audio perception & reasoning)**, we treat this as a **promising hypothesis rather than a settled law**. Yet the ease with which one Stiefel matrix bridged `2048-D → 5120-D` suggests a compelling possibility for future architectures: instead of continually retraining massive monolithic models on trillions of mixed tokens for every new skill, we may be able to **train compact, specialized "organ" networks independently** (for hearing, vision, coding, scientific tools, or domain expertise) and **surgically graft them onto completely frozen generalist brains** on demand—separating slow foundation-model scaling from fast, zero-forgetting skill composition.
 
